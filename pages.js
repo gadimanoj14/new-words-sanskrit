@@ -1,8 +1,8 @@
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-// pages.js â€” HomePage, WordDetailPage, RegisterPage, LoginPage, DashboardPage
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ══════════════════════════════════════════════
+// pages.js — HomePage, WordDetailPage, RegisterPage, LoginPage, DashboardPage
+// ══════════════════════════════════════════════
 
-// â”€â”€ HOME PAGE â”€â”€
+// ── HOME PAGE ──
 const HomePage = ({ onNavigate }) => {
   const { isLoggedIn } = useAuth();
   const { categories } = useCategories();
@@ -30,7 +30,7 @@ const HomePage = ({ onNavigate }) => {
       <Header onNavigate={onNavigate} searchQuery={searchQuery} onSearchChange={setSearchQuery} />
       {/* HERO */}
       <div style={{ background: `linear-gradient(135deg, ${C.primaryBg} 0%, #FDE68A 50%, #FEF3C7 100%)`, padding: "28px 16px 22px", textAlign: "center" }}>
-        <div style={{ fontSize: 28, fontWeight: 900, color: C.primary }}>à¤¨à¤µà¤¶à¤¬à¥à¤¦à¤•à¥‹à¤¶à¤ƒ</div>
+        <div style={{ fontSize: 28, fontWeight: 900, color: C.primary }}>नवशब्दकोशः</div>
         <div style={{ fontSize: 13, color: C.text, marginTop: 5, fontWeight: 500 }}>Crowdsourcing Sanskrit words for modern concepts</div>
         <div style={{ display: "flex", justifyContent: "center", gap: 24, marginTop: 16 }}>
           {[{ n: stats.words, l: "Words", c: C.primary }, { n: stats.options, l: "Options", c: C.accent }, { n: stats.users, l: "Contributors", c: C.green }, { n: stats.votes, l: "Votes", c: C.primary }].map(s => (
@@ -40,13 +40,13 @@ const HomePage = ({ onNavigate }) => {
         {wotw && (
           <div onClick={() => onNavigate("detail", wotw.id)} style={{ marginTop: 16, background: "rgba(255,255,255,0.85)", borderRadius: 12, padding: "10px 14px", display: "flex", alignItems: "center", gap: 10, cursor: "pointer", border: `1.5px solid ${C.primaryLight}`, textAlign: "left", backdropFilter: "blur(4px)" }}>
             <div style={{ fontSize: 9, fontWeight: 800, color: C.primary, writingMode: "vertical-rl", textOrientation: "mixed", letterSpacing: "0.08em" }}>WORD OF THE WEEK</div>
-            <div style={{ width: 38, height: 38, background: C.bgDark, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>ðŸ’¡</div>
+            <div style={{ width: 38, height: 38, background: C.bgDark, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>💡</div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 700, fontSize: 13 }}>{wotw.english}</div>
-              <div style={{ fontWeight: 800, fontSize: 15, color: C.primary }}>{getTopOption(wotw)?.sanskrit || "â€”"}</div>
-              <div style={{ fontSize: 9, color: C.textMuted }}>{wotw._options?.length || 0} options Â· {wotw._options?.reduce((s, o) => s + (o.upvotes || 0) + (o.downvotes || 0), 0) || 0} votes</div>
+              <div style={{ fontWeight: 800, fontSize: 15, color: C.primary }}>{getTopOption(wotw)?.sanskrit || "—"}</div>
+              <div style={{ fontSize: 9, color: C.textMuted }}>{wotw._options?.length || 0} options · {wotw._options?.reduce((s, o) => s + (o.upvotes || 0) + (o.downvotes || 0), 0) || 0} votes</div>
             </div>
-            <div style={{ fontSize: 16, color: C.textMuted }}>â†’</div>
+            <div style={{ fontSize: 16, color: C.textMuted }}>→</div>
           </div>
         )}
       </div>
@@ -56,15 +56,15 @@ const HomePage = ({ onNavigate }) => {
       <div style={{ padding: "12px 16px 0", background: C.bg, borderTop: `2px solid ${section === "request" ? C.primary : section === "suggest" ? C.accent : C.green}` }}>
         {section === "request" && (
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: C.primary, marginBottom: 8 }}>ðŸ“ Request modern words that need Sanskrit equivalents</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: C.primary, marginBottom: 8 }}>📝 Request modern words that need Sanskrit equivalents</div>
             {!isLoggedIn ? (
               <div style={{ textAlign: "center", padding: 20, color: C.textMuted, fontSize: 11 }}>
-                <div style={{ fontSize: 28, marginBottom: 6 }}>ðŸ“</div>Login to submit word requests.<br/><Btn primary onClick={() => onNavigate("register")} style={{ marginTop: 12 }}>Register Now</Btn>
+                <div style={{ fontSize: 28, marginBottom: 6 }}>📝</div>Login to submit word requests.<br/><Btn primary onClick={() => onNavigate("register")} style={{ marginTop: 12 }}>Register Now</Btn>
               </div>
             ) : (
               <div style={{ textAlign: "center", padding: 16 }}>
                 <div style={{ fontSize: 11, color: C.textMuted, marginBottom: 10 }}>Know a modern word that needs a Sanskrit equivalent?</div>
-                <Btn primary onClick={() => setRequestModal(true)}>ðŸ“ Request New Word</Btn>
+                <Btn primary onClick={() => setRequestModal(true)}>📝 Request New Word</Btn>
                 <div style={{ fontSize: 9, color: C.textMuted, marginTop: 6 }}>+5 points when accepted by admin</div>
               </div>
             )}
@@ -72,10 +72,10 @@ const HomePage = ({ onNavigate }) => {
         )}
         {section === "suggest" && (
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: C.accent, marginBottom: 8 }}>ðŸ’¡ Suggest Sanskrit words â€” experts & community welcome!</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: C.accent, marginBottom: 8 }}>💡 Suggest Sanskrit words — experts & community welcome!</div>
             <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
-              <div style={{ flex: 1, background: "#fff", borderRadius: 8, padding: 10, fontSize: 9, textAlign: "center", border: `1px solid ${C.accent}33` }}><Badge color={C.accent} bg={C.accentBg}>â­ à¤¶à¤¬à¥à¤¦à¤¨à¤¿à¤°à¥à¤®à¤¾à¤¤à¤¾</Badge><div style={{ marginTop: 4, color: C.textMuted }}>Expert suggestions +5 pts</div></div>
-              <div style={{ flex: 1, background: "#fff", borderRadius: 8, padding: 10, fontSize: 9, textAlign: "center", border: `1px solid ${C.blue}33` }}><Badge color={C.blue} bg={C.blueBg}>ðŸ‘¥ à¤¸à¤®à¥à¤¦à¤¾à¤¯à¤¸à¥‚à¤šà¤¨à¤¾</Badge><div style={{ marginTop: 4, color: C.textMuted }}>Community suggestions +3 pts</div></div>
+              <div style={{ flex: 1, background: "#fff", borderRadius: 8, padding: 10, fontSize: 9, textAlign: "center", border: `1px solid ${C.accent}33` }}><Badge color={C.accent} bg={C.accentBg}>⭐ शब्दनिर्माता</Badge><div style={{ marginTop: 4, color: C.textMuted }}>Expert suggestions +5 pts</div></div>
+              <div style={{ flex: 1, background: "#fff", borderRadius: 8, padding: 10, fontSize: 9, textAlign: "center", border: `1px solid ${C.blue}33` }}><Badge color={C.blue} bg={C.blueBg}>👥 समुदायसूचना</Badge><div style={{ marginTop: 4, color: C.textMuted }}>Community suggestions +3 pts</div></div>
             </div>
             <div style={{ textAlign: "center", padding: 10, color: C.textMuted, fontSize: 11 }}>
               {!isLoggedIn ? <Btn accent onClick={() => onNavigate("register")}>Register to Suggest</Btn> : <div>Open any word to suggest a Sanskrit option!</div>}
@@ -84,7 +84,7 @@ const HomePage = ({ onNavigate }) => {
         )}
         {section === "vote" && (
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: C.green, marginBottom: 8 }}>ðŸ—³ï¸ Vote on the best Sanskrit equivalents!</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: C.green, marginBottom: 8 }}>🗳️ Vote on the best Sanskrit equivalents!</div>
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 8 }}>
               {catLabels.map(c => (<div key={c} onClick={() => setActiveCat(c)} style={{ padding: "4px 14px", borderRadius: 16, fontSize: 10, fontWeight: 600, cursor: "pointer", background: activeCat === c ? C.green : "#fff", color: activeCat === c ? "#fff" : C.text, border: `1px solid ${activeCat === c ? C.green : C.border}` }}>{c}</div>))}
             </div>
@@ -102,22 +102,22 @@ const HomePage = ({ onNavigate }) => {
           return (
             <Card key={w.id} onClick={() => onNavigate("detail", w.id)}>
               <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-                <div style={{ width: 48, height: 48, background: C.bgDark, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>ðŸ’¡</div>
+                <div style={{ width: 48, height: 48, background: C.bgDark, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>💡</div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                     <span style={{ fontWeight: 700, fontSize: 14 }}>{w.english}</span>
                     {catLabel && <Badge color={C.textMuted} bg={C.bgDark}>{catLabel}</Badge>}
-                    {w.isWordOfWeek && <Badge color={C.primary} bg={C.primaryBg}>â­ WotW</Badge>}
+                    {w.isWordOfWeek && <Badge color={C.primary} bg={C.primaryBg}>⭐ WotW</Badge>}
                   </div>
                   <div style={{ fontSize: 10, color: C.textMuted, marginTop: 3, lineHeight: 1.4, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{w.meaning}</div>
                   <div style={{ marginTop: 8, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                      <span style={{ fontWeight: 800, fontSize: 15, color: C.primary }}>{top?.sanskrit || "â€”"}</span>
+                      <span style={{ fontWeight: 800, fontSize: 15, color: C.primary }}>{top?.sanskrit || "—"}</span>
                       {top && <span style={{ fontSize: 11, color: C.green, fontWeight: 700 }}>+{(top.upvotes || 0) - (top.downvotes || 0)}</span>}
                     </div>
                     <div style={{ fontSize: 9, color: C.textMuted, display: "flex", gap: 4, alignItems: "center" }}>
-                      <Badge color={C.accent} bg={C.accentBg}>{expertCount}â­</Badge>
-                      <Badge color={C.blue} bg={C.blueBg}>{communityCount}ðŸ‘¥</Badge>
+                      <Badge color={C.accent} bg={C.accentBg}>{expertCount}⭐</Badge>
+                      <Badge color={C.blue} bg={C.blueBg}>{communityCount}👥</Badge>
                     </div>
                   </div>
                 </div>
@@ -131,17 +131,17 @@ const HomePage = ({ onNavigate }) => {
       </div>
 
       <div style={{ padding: "16px", background: "#fff", borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}` }}>
-        <SectionLabel color={C.primary}>ðŸ“Š Platform Statistics</SectionLabel>
+        <SectionLabel color={C.primary}>📊 Platform Statistics</SectionLabel>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 8 }}>
-          <StatBox number={stats.words} label="Words" color={C.primary} icon="ðŸ“–" />
-          <StatBox number={stats.options} label="Options" color={C.accent} icon="ðŸ’¡" />
-          <StatBox number={stats.users} label="Users" color={C.green} icon="ðŸ‘¤" />
-          <StatBox number={stats.experts} label="à¤¶à¤¬à¥à¤¦à¤¨à¤¿à¤°à¥à¤®à¤¾à¤¤à¤¾" color={C.blue} icon="â­" />
+          <StatBox number={stats.words} label="Words" color={C.primary} icon="📖" />
+          <StatBox number={stats.options} label="Options" color={C.accent} icon="💡" />
+          <StatBox number={stats.users} label="Users" color={C.green} icon="👤" />
+          <StatBox number={stats.experts} label="शब्दनिर्माता" color={C.blue} icon="⭐" />
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
-          <StatBox number={stats.votes.toLocaleString()} label="Votes" color={C.green} icon="ðŸ—³ï¸" />
-          <StatBox number={stats.comments} label="Comments" color={C.textMuted} icon="ðŸ’¬" />
-          <StatBox number={stats.pending} label="Pending" color={C.red} icon="â³" />
+          <StatBox number={stats.votes.toLocaleString()} label="Votes" color={C.green} icon="🗳️" />
+          <StatBox number={stats.comments} label="Comments" color={C.textMuted} icon="💬" />
+          <StatBox number={stats.pending} label="Pending" color={C.red} icon="⏳" />
         </div>
       </div>
       <Footer />
@@ -151,7 +151,7 @@ const HomePage = ({ onNavigate }) => {
 };
 window.HomePage = HomePage;
 
-// â”€â”€ WORD DETAIL PAGE â”€â”€
+// ── WORD DETAIL PAGE ──
 const WordDetailPage = ({ wordId, onNavigate }) => {
   const { user, isLoggedIn } = useAuth();
   const toast = useToast();
@@ -177,29 +177,29 @@ const WordDetailPage = ({ wordId, onNavigate }) => {
     <div style={{ minHeight: "100vh", background: C.bg }}>
       <Header onNavigate={onNavigate} />
       <div style={{ padding: "8px 16px", fontSize: 11, color: C.textMuted, background: C.bg, borderBottom: `1px solid ${C.border}` }}>
-        <span style={{ cursor: "pointer", color: C.primary, fontWeight: 600 }} onClick={() => onNavigate("home")}>â† Back</span>
+        <span style={{ cursor: "pointer", color: C.primary, fontWeight: 600 }} onClick={() => onNavigate("home")}>← Back</span>
         {catLabel && <> / {catLabel}</>} / <strong style={{ color: C.text }}>{word.english}</strong>
       </div>
       <div style={{ padding: "12px 16px", background: C.bg }}>
         <div style={{ background: "#fff", borderRadius: 12, padding: 16, border: `1px solid ${C.border}`, display: "flex", gap: 12 }}>
-          <div style={{ width: 64, height: 64, background: C.bgDark, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, flexShrink: 0 }}>ðŸ’¡</div>
+          <div style={{ width: 64, height: 64, background: C.bgDark, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, flexShrink: 0 }}>💡</div>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 20, fontWeight: 800 }}>{word.english}</div>
             <div style={{ fontSize: 11, color: C.textMuted, marginTop: 4, lineHeight: 1.5 }}>{word.meaning}</div>
             <div style={{ display: "flex", gap: 6, marginTop: 8, alignItems: "center", flexWrap: "wrap" }}>
               {catLabel && <Badge color={C.primary} bg={C.primaryBg}>{catLabel}</Badge>}
-              {word.isWordOfWeek && <Badge color={C.primaryLight} bg={C.primaryBg}>â­ WotW</Badge>}
+              {word.isWordOfWeek && <Badge color={C.primaryLight} bg={C.primaryBg}>⭐ WotW</Badge>}
               <span style={{ fontSize: 9, color: C.textMuted }}>Added: {formatDate(word.created)}</span>
             </div>
           </div>
         </div>
       </div>
       <div style={{ padding: "0 16px 10px", background: C.bg, display: "flex", gap: 8 }}>
-        <div style={{ flex: 1, background: C.accentBg, borderRadius: 8, padding: "7px 10px", fontSize: 10, display: "flex", alignItems: "center", gap: 4 }}><span style={{ fontWeight: 700, color: C.accent }}>â­ Expert</span><span style={{ color: C.textMuted }}>â€” {expertCount}</span></div>
-        <div style={{ flex: 1, background: C.blueBg, borderRadius: 8, padding: "7px 10px", fontSize: 10, display: "flex", alignItems: "center", gap: 4 }}><span style={{ fontWeight: 700, color: C.blue }}>ðŸ‘¥ Community</span><span style={{ color: C.textMuted }}>â€” {communityCount}</span></div>
+        <div style={{ flex: 1, background: C.accentBg, borderRadius: 8, padding: "7px 10px", fontSize: 10, display: "flex", alignItems: "center", gap: 4 }}><span style={{ fontWeight: 700, color: C.accent }}>⭐ Expert</span><span style={{ color: C.textMuted }}>— {expertCount}</span></div>
+        <div style={{ flex: 1, background: C.blueBg, borderRadius: 8, padding: "7px 10px", fontSize: 10, display: "flex", alignItems: "center", gap: 4 }}><span style={{ fontWeight: 700, color: C.blue }}>👥 Community</span><span style={{ color: C.textMuted }}>— {communityCount}</span></div>
       </div>
       <div style={{ padding: "0 16px 16px", background: C.bg }}>
-        <SectionLabel>Sanskrit Options ({options.length}) â€” sorted by votes</SectionLabel>
+        <SectionLabel>Sanskrit Options ({options.length}) — sorted by votes</SectionLabel>
         {options.map((o, i) => {
           const isLeading = i === 0 && options.length > 1;
           const commentsExpanded = expandedComments[o.id] !== false;
@@ -210,17 +210,17 @@ const WordDetailPage = ({ wordId, onNavigate }) => {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                   <span style={{ fontSize: 20, fontWeight: 800, color: C.primary }}>{o.sanskrit}</span>
-                  {o.suggestionType === "expert" ? <Badge color={C.accent} bg={C.accentBg}>â­ à¤¶à¤¬à¥à¤¦à¤¨à¤¿à¤°à¥à¤®à¤¾à¤¤à¤¾</Badge> : <Badge color={C.blue} bg={C.blueBg}>ðŸ‘¥ à¤¸à¤®à¥à¤¦à¤¾à¤¯à¤¸à¥‚à¤šà¤¨à¤¾</Badge>}
-                  {isLeading && <Badge color={C.green} bg={C.greenBg}>ðŸ† Leading</Badge>}
+                  {o.suggestionType === "expert" ? <Badge color={C.accent} bg={C.accentBg}>⭐ शब्दनिर्माता</Badge> : <Badge color={C.blue} bg={C.blueBg}>👥 समुदायसूचना</Badge>}
+                  {isLeading && <Badge color={C.green} bg={C.greenBg}>🏆 Leading</Badge>}
                 </div>
                 <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
-                  <div style={{ background: C.greenBg, padding: "4px 10px", borderRadius: 6, fontSize: 14, fontWeight: 800, color: C.green }}>â–²{o.upvotes || 0}</div>
-                  <div style={{ background: C.redBg, padding: "4px 10px", borderRadius: 6, fontSize: 14, fontWeight: 800, color: C.red }}>â–¼{o.downvotes || 0}</div>
+                  <div style={{ background: C.greenBg, padding: "4px 10px", borderRadius: 6, fontSize: 14, fontWeight: 800, color: C.green }}>▲{o.upvotes || 0}</div>
+                  <div style={{ background: C.redBg, padding: "4px 10px", borderRadius: 6, fontSize: 14, fontWeight: 800, color: C.red }}>▼{o.downvotes || 0}</div>
                 </div>
               </div>
               <div style={{ fontSize: 11, color: C.textMuted, marginTop: 6 }}>{o.description}</div>
               <div style={{ fontSize: 10, color: C.textMuted, marginTop: 4, display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
-                <span>By: <strong style={{ color: C.text }}>{sugName}</strong></span><LokaBadge points={sugPts} />{o.source && <span>Â· {o.source}</span>}
+                <span>By: <strong style={{ color: C.text }}>{sugName}</strong></span><LokaBadge points={sugPts} />{o.source && <span>· {o.source}</span>}
               </div>
               {o.usageExample && (
                 <div style={{ marginTop: 10, background: C.primaryBg, borderRadius: 8, padding: "9px 12px", borderLeft: `3px solid ${C.primary}` }}>
@@ -229,14 +229,14 @@ const WordDetailPage = ({ wordId, onNavigate }) => {
                 </div>
               )}
               <div style={{ marginTop: 10, display: "flex", gap: 6, alignItems: "center" }}>
-                <Btn small green onClick={(e) => { e.stopPropagation(); handleVoteClick(o); }}>{o._userVote ? "âœï¸ Change Vote" : "ðŸ—³ï¸ Vote & Comment"}</Btn>
+                <Btn small green onClick={(e) => { e.stopPropagation(); handleVoteClick(o); }}>{o._userVote ? "✏️ Change Vote" : "🗳️ Vote & Comment"}</Btn>
                 {!o._userVote && <span style={{ fontSize: 9, color: C.textMuted }}>+2 pts</span>}
-                {o._userVote && <Badge color={o._userVote.voteType === "up" ? C.green : C.red} bg={o._userVote.voteType === "up" ? C.greenBg : C.redBg}>You voted {o._userVote.voteType === "up" ? "â–²" : "â–¼"}</Badge>}
+                {o._userVote && <Badge color={o._userVote.voteType === "up" ? C.green : C.red} bg={o._userVote.voteType === "up" ? C.greenBg : C.redBg}>You voted {o._userVote.voteType === "up" ? "▲" : "▼"}</Badge>}
               </div>
               {(o._comments?.length || 0) > 0 && (
                 <div style={{ borderTop: `1px solid ${C.border}`, marginTop: 10, paddingTop: 8 }}>
                   <div style={{ fontSize: 10, fontWeight: 700, color: C.textMuted, marginBottom: 6, cursor: "pointer", display: "flex", justifyContent: "space-between" }} onClick={() => toggleComments(o.id)}>
-                    <span>Comments ({o._comments.length})</span><span style={{ fontSize: 9, color: C.primary }}>{commentsExpanded ? "â–² Collapse" : "â–¼ Expand"}</span>
+                    <span>Comments ({o._comments.length})</span><span style={{ fontSize: 9, color: C.primary }}>{commentsExpanded ? "▲ Collapse" : "▼ Expand"}</span>
                   </div>
                   {commentsExpanded && o._comments.map(c => {
                     const cu = c.expand?.user; const cv = c.expand?.vote;
@@ -245,7 +245,7 @@ const WordDetailPage = ({ wordId, onNavigate }) => {
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <span style={{ fontWeight: 700, display: "flex", alignItems: "center", gap: 4 }}>
                             {cu?.name || "User"}<LokaBadge points={cu?.points || 0} />
-                            {cv?.voteType && <span style={{ color: cv.voteType === "up" ? C.green : C.red, fontSize: 9, fontWeight: 800 }}>({cv.voteType === "up" ? "â–²" : "â–¼"})</span>}
+                            {cv?.voteType && <span style={{ color: cv.voteType === "up" ? C.green : C.red, fontSize: 9, fontWeight: 800 }}>({cv.voteType === "up" ? "▲" : "▼"})</span>}
                           </span>
                           <span style={{ color: C.textMuted, fontSize: 9 }}>{timeAgo(c.created)}</span>
                         </div>
@@ -261,7 +261,7 @@ const WordDetailPage = ({ wordId, onNavigate }) => {
         })}
         {options.length === 0 && <div style={{ textAlign: "center", padding: 20, color: C.textMuted, fontSize: 12 }}>No options yet. Be the first to suggest!</div>}
         <div style={{ background: C.blueBg, borderRadius: 12, padding: 16, textAlign: "center", border: `1.5px dashed ${C.blue}`, marginTop: 4 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: C.blue }}>ðŸ’¡ Have a better Sanskrit word?</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: C.blue }}>💡 Have a better Sanskrit word?</div>
           <div style={{ fontSize: 10, color: C.textMuted, marginTop: 5 }}>Community suggestions are welcome!</div>
           <Btn small blue style={{ marginTop: 10 }} onClick={handleSuggestClick}>+ Suggest a Sanskrit Word</Btn>
         </div>
@@ -275,7 +275,7 @@ const WordDetailPage = ({ wordId, onNavigate }) => {
 };
 window.WordDetailPage = WordDetailPage;
 
-// â”€â”€ REGISTER PAGE â”€â”€
+// ── REGISTER PAGE ──
 const RegisterPage = ({ onNavigate }) => {
   const { register } = useAuth();
   const { categories } = useCategories();
@@ -297,7 +297,7 @@ const RegisterPage = ({ onNavigate }) => {
     if (!validate()) return; setSubmitting(true); setServerError("");
     try {
       await register({ name: form.name.trim(), email: form.email.trim(), password: form.password, passwordConfirm: form.passwordConfirm, mobile: form.mobile.trim(), sanskritEducation: form.sanskritEducation.trim(), organization: form.organization.trim(), designation: form.designation.trim(), place: form.place.trim(), notificationPref: form.notificationPref, categoryInterests: JSON.stringify(form.categoryInterests), isExpert: false, isAdmin: false, points: 0 });
-      toast("Welcome to à¤¨à¤µà¤¶à¤¬à¥à¤¦à¤•à¥‹à¤¶à¤ƒ! ðŸŒ You begin at à¤­à¥‚à¤²à¥‹à¤•à¤ƒ"); onNavigate("home");
+      toast("Welcome to नवशब्दकोशः! 🌍 You begin at भूलोकः"); onNavigate("home");
     } catch (err) { if (err?.data?.data) { const fe = {}; Object.entries(err.data.data).forEach(([k, v]) => fe[k] = v.message); setErrors(fe); } setServerError(err?.data?.message || "Registration failed."); }
     finally { setSubmitting(false); }
   };
@@ -306,14 +306,14 @@ const RegisterPage = ({ onNavigate }) => {
       <Header onNavigate={onNavigate} />
       <div style={{ padding: 16, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "#fff", borderRadius: 16, padding: 20, width: "100%", maxWidth: 400, border: `1px solid ${C.border}` }}>
-          <div style={{ textAlign: "center", marginBottom: 16 }}><div style={{ fontSize: 22, fontWeight: 900, color: C.primary }}>Join à¤¨à¤µà¤¶à¤¬à¥à¤¦à¤•à¥‹à¤¶à¤ƒ</div><div style={{ fontSize: 11, color: C.textMuted, marginTop: 4 }}>Help shape Sanskrit for the modern world</div></div>
+          <div style={{ textAlign: "center", marginBottom: 16 }}><div style={{ fontSize: 22, fontWeight: 900, color: C.primary }}>Join नवशब्दकोशः</div><div style={{ fontSize: 11, color: C.textMuted, marginTop: 4 }}>Help shape Sanskrit for the modern world</div></div>
           <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
-            {[{ i: "ðŸ“", l: "Request", c: C.primary, b: C.primaryBg }, { i: "ðŸ’¡", l: "Suggest", c: C.accent, b: C.accentBg }, { i: "ðŸ—³ï¸", l: "Vote", c: C.green, b: C.greenBg }].map(f => <div key={f.l} style={{ flex: 1, textAlign: "center", padding: 6, background: f.b, borderRadius: 8, fontSize: 9, fontWeight: 600, color: f.c }}><div style={{ fontSize: 14 }}>{f.i}</div>{f.l}</div>)}
+            {[{ i: "📝", l: "Request", c: C.primary, b: C.primaryBg }, { i: "💡", l: "Suggest", c: C.accent, b: C.accentBg }, { i: "🗳️", l: "Vote", c: C.green, b: C.greenBg }].map(f => <div key={f.l} style={{ flex: 1, textAlign: "center", padding: 6, background: f.b, borderRadius: 8, fontSize: 9, fontWeight: 600, color: f.c }}><div style={{ fontSize: 14 }}>{f.i}</div>{f.l}</div>)}
           </div>
           <div style={{ background: C.bgDark, borderRadius: 8, padding: 10, marginBottom: 14, textAlign: "center" }}>
             <div style={{ fontSize: 10, color: C.textMuted }}>Begin your journey at</div>
             <div style={{ display: "flex", justifyContent: "center", marginTop: 4 }}><LokaBadge points={0} size="large" /></div>
-            <div style={{ fontSize: 9, color: C.textMuted, marginTop: 4 }}>Earn points â†’ Rise through à¤¸à¤ªà¥à¤¤ à¤Šà¤°à¥à¤§à¥à¤µà¤²à¥‹à¤•à¤¾à¤ƒ</div>
+            <div style={{ fontSize: 9, color: C.textMuted, marginTop: 4 }}>Earn points → Rise through सप्त ऊर्ध्वलोकाः</div>
           </div>
           <Input label="Name" required value={form.name} onChange={v => up("name", v)} placeholder="Your full name" error={errors.name} />
           <Input label="Email" required type="email" value={form.email} onChange={v => up("email", v)} placeholder="you@example.com" error={errors.email} />
@@ -328,7 +328,7 @@ const RegisterPage = ({ onNavigate }) => {
           <div style={{ marginBottom: 10 }}>
             <div style={{ fontSize: 11, fontWeight: 700, marginBottom: 6 }}>Categories <span style={{ color: C.red }}>*</span></div>
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-              {categories.map(cat => { const s = form.categoryInterests.includes(cat.id); return <span key={cat.id} onClick={() => toggleCat(cat.id)} style={{ padding: "4px 10px", borderRadius: 12, fontSize: 10, cursor: "pointer", border: `1px solid ${s ? C.green : C.border}`, background: s ? C.greenBg : "#fff", color: s ? C.green : C.textMuted, fontWeight: s ? 700 : 400 }}>{s && "âœ“ "}{cat.label}</span>; })}
+              {categories.map(cat => { const s = form.categoryInterests.includes(cat.id); return <span key={cat.id} onClick={() => toggleCat(cat.id)} style={{ padding: "4px 10px", borderRadius: 12, fontSize: 10, cursor: "pointer", border: `1px solid ${s ? C.green : C.border}`, background: s ? C.greenBg : "#fff", color: s ? C.green : C.textMuted, fontWeight: s ? 700 : 400 }}>{s && "✓ "}{cat.label}</span>; })}
             </div>
             {errors.categories && <div style={{ fontSize: 10, color: C.red, marginTop: 3 }}>{errors.categories}</div>}
           </div>
@@ -349,7 +349,7 @@ const RegisterPage = ({ onNavigate }) => {
 };
 window.RegisterPage = RegisterPage;
 
-// â”€â”€ LOGIN PAGE + PASSWORD RESET (2.4) â”€â”€
+// ── LOGIN PAGE + PASSWORD RESET (2.4) ──
 const LoginPage = ({ onNavigate }) => {
   const { login } = useAuth();
   const toast = useToast();
@@ -361,7 +361,7 @@ const LoginPage = ({ onNavigate }) => {
   const handleLogin = async () => {
     if (!email.trim() || !password) { setError("Please enter email and password"); return; }
     setSubmitting(true); setError("");
-    try { await login(email.trim(), password); toast("Welcome back! ðŸ™"); onNavigate("home"); }
+    try { await login(email.trim(), password); toast("Welcome back! 🙏"); onNavigate("home"); }
     catch { setError("Invalid email or password."); } finally { setSubmitting(false); }
   };
   const handleReset = async () => {
@@ -378,14 +378,14 @@ const LoginPage = ({ onNavigate }) => {
       <div style={{ padding: 16, display: "flex", justifyContent: "center", marginTop: 20 }}>
         <div style={{ background: "#fff", borderRadius: 16, padding: 24, width: "100%", maxWidth: 360, border: `1px solid ${C.border}` }}>
           <div style={{ textAlign: "center", marginBottom: 20 }}>
-            <div style={{ fontSize: 32, marginBottom: 8 }}>ðŸ”</div>
+            <div style={{ fontSize: 32, marginBottom: 8 }}>🔐</div>
             <div style={{ fontSize: 20, fontWeight: 900, color: C.primary }}>Reset Password</div>
             <div style={{ fontSize: 11, color: C.textMuted, marginTop: 4 }}>{resetSent ? "Check your email" : "Enter your email"}</div>
           </div>
           {resetSent ? (
             <div>
               <div style={{ background: C.greenBg, borderRadius: 10, padding: 16, textAlign: "center", marginBottom: 16 }}>
-                <div style={{ fontSize: 28, marginBottom: 8 }}>ðŸ“§</div>
+                <div style={{ fontSize: 28, marginBottom: 8 }}>📧</div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: C.green }}>Reset link sent!</div>
                 <div style={{ fontSize: 10, color: C.textMuted, marginTop: 4, lineHeight: 1.5 }}>If an account exists for <strong>{resetEmail}</strong>, you'll receive a reset email. Link expires in 1 hour.</div>
               </div>
@@ -396,7 +396,7 @@ const LoginPage = ({ onNavigate }) => {
               <Input label="Email" required type="email" value={resetEmail} onChange={setResetEmail} placeholder="you@example.com" />
               {error && <div style={{ background: C.redBg, borderRadius: 8, padding: 8, marginBottom: 10, fontSize: 10, color: C.red }}>{error}</div>}
               <Btn primary onClick={handleReset} disabled={resetSubmitting} style={{ width: "100%", justifyContent: "center", marginBottom: 10 }}>{resetSubmitting ? "Sending..." : "Send Reset Link"}</Btn>
-              <div style={{ textAlign: "center", fontSize: 10 }}><span style={{ color: C.primary, fontWeight: 600, cursor: "pointer" }} onClick={() => { setShowReset(false); setError(""); }}>â† Back to Login</span></div>
+              <div style={{ textAlign: "center", fontSize: 10 }}><span style={{ color: C.primary, fontWeight: 600, cursor: "pointer" }} onClick={() => { setShowReset(false); setError(""); }}>← Back to Login</span></div>
             </div>
           )}
         </div>
@@ -411,8 +411,8 @@ const LoginPage = ({ onNavigate }) => {
       <div style={{ padding: 16, display: "flex", justifyContent: "center", marginTop: 20 }}>
         <div style={{ background: "#fff", borderRadius: 16, padding: 24, width: "100%", maxWidth: 360, border: `1px solid ${C.border}` }}>
           <div style={{ textAlign: "center", marginBottom: 20 }}>
-            <div style={{ fontSize: 32, marginBottom: 8 }}>ðŸ”‘</div>
-            <div style={{ fontSize: 22, fontWeight: 900, color: C.primary }}>à¤¨à¤µà¤¶à¤¬à¥à¤¦à¤•à¥‹à¤¶à¤ƒ</div>
+            <div style={{ fontSize: 32, marginBottom: 8 }}>🔑</div>
+            <div style={{ fontSize: 22, fontWeight: 900, color: C.primary }}>नवशब्दकोशः</div>
             <div style={{ fontSize: 11, color: C.textMuted, marginTop: 4 }}>Login to vote, comment, and suggest</div>
           </div>
           <Input label="Email" required type="email" value={email} onChange={setEmail} placeholder="you@example.com" />
@@ -431,23 +431,23 @@ const LoginPage = ({ onNavigate }) => {
 };
 window.LoginPage = LoginPage;
 
-// â”€â”€ FOCUS-DRIVEN DASHBOARD (2.8) â”€â”€
+// ── FOCUS-DRIVEN DASHBOARD (2.8) ──
 const DashboardPage = ({ onNavigate }) => {
   const { user, isLoggedIn } = useAuth();
   const toast = useToast();
   const [tab, setTab] = useState("overview");
 
-  if (!isLoggedIn) return <div style={{ minHeight: "100vh", background: C.bg }}><Header onNavigate={onNavigate} /><div style={{ padding: 40, textAlign: "center" }}><div style={{ fontSize: 28, marginBottom: 12 }}>ðŸ”’</div><div style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>Login required</div><Btn primary onClick={() => onNavigate("login")}>Login</Btn></div></div>;
+  if (!isLoggedIn) return <div style={{ minHeight: "100vh", background: C.bg }}><Header onNavigate={onNavigate} /><div style={{ padding: 40, textAlign: "center" }}><div style={{ fontSize: 28, marginBottom: 12 }}>🔒</div><div style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>Login required</div><Btn primary onClick={() => onNavigate("login")}>Login</Btn></div></div>;
 
   const pts = user?.points || 0;
   const { current, next } = getLoka(pts);
   const pct = next ? Math.min(100, ((pts - current.pts) / (next.pts - current.pts)) * 100) : 100;
 
   const tabs = [
-    { id: "overview", label: "Overview", icon: "ðŸ“Š" },
-    { id: "votes", label: "My Votes", icon: "ðŸ—³ï¸" },
-    { id: "requests", label: "Requests", icon: "ðŸ“" },
-    { id: "suggestions", label: "Suggestions", icon: "ðŸ’¡" },
+    { id: "overview", label: "Overview", icon: "📊" },
+    { id: "votes", label: "My Votes", icon: "🗳️" },
+    { id: "requests", label: "Requests", icon: "📝" },
+    { id: "suggestions", label: "Suggestions", icon: "💡" },
   ];
 
   return (
@@ -484,8 +484,8 @@ const DashboardPage = ({ onNavigate }) => {
         {!next && (
           <Card style={{ marginBottom: 14, background: `linear-gradient(135deg, ${C.primaryBg}, #FDE68A)` }}>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 28 }}>ðŸ‘‘</div>
-              <div style={{ fontSize: 14, fontWeight: 800, color: C.primary, marginTop: 4 }}>à¤¸à¤¤à¥à¤¯à¤²à¥‹à¤•à¤ƒ â€” Highest Realm!</div>
+              <div style={{ fontSize: 28 }}>👑</div>
+              <div style={{ fontSize: 14, fontWeight: 800, color: C.primary, marginTop: 4 }}>सत्यलोकः — Highest Realm!</div>
               <div style={{ fontSize: 10, color: C.textMuted, marginTop: 4 }}>You are among the most impactful contributors</div>
             </div>
           </Card>
@@ -525,7 +525,7 @@ const DashboardAction = ({ user, onNavigate }) => {
   const unvotedWord = words.find(w => w._options?.length > 0);
   return (
     <Card highlight={C.green} style={{ background: `linear-gradient(135deg, ${C.greenBg}, #fff)`, marginBottom: 14 }}>
-      <div style={{ fontSize: 9, fontWeight: 800, color: C.green, textTransform: "uppercase", letterSpacing: "0.06em" }}>â˜… YOUR ACTION</div>
+      <div style={{ fontSize: 9, fontWeight: 800, color: C.green, textTransform: "uppercase", letterSpacing: "0.06em" }}>★ YOUR ACTION</div>
       <div style={{ fontSize: 13, fontWeight: 800, marginTop: 6 }}>
         {unvotedWord ? `Vote on "${unvotedWord.english}" options` : "Explore words and cast your votes!"}
       </div>
@@ -533,7 +533,7 @@ const DashboardAction = ({ user, onNavigate }) => {
         {unvotedWord ? `${unvotedWord._options?.length || 0} Sanskrit options need your opinion` : "Your votes shape which Sanskrit words get adopted"}
       </div>
       <Btn small green style={{ marginTop: 8 }} onClick={() => unvotedWord ? onNavigate("detail", unvotedWord.id) : onNavigate("home")}>
-        {unvotedWord ? "Vote Now â†’" : "Browse Words â†’"}
+        {unvotedWord ? "Vote Now →" : "Browse Words →"}
       </Btn>
     </Card>
   );
@@ -545,17 +545,17 @@ const DashboardOverview = ({ user, onNavigate }) => {
   const { requests } = useUserRequests(user?.id);
   const { suggestions } = useUserSuggestions(user?.id);
 
-  const actionLabels = { vote: "ðŸ—³ï¸ Vote", community_suggestion: "ðŸ’¡ Suggestion", expert_suggestion: "â­ Expert Suggestion", request_accepted: "ðŸ“ Request Accepted", first_vote_bonus: "ðŸŽ¯ First Vote Bonus" };
+  const actionLabels = { vote: "🗳️ Vote", community_suggestion: "💡 Suggestion", expert_suggestion: "⭐ Expert Suggestion", request_accepted: "📝 Request Accepted", first_vote_bonus: "🎯 First Vote Bonus" };
 
   return (
     <div>
       {/* Your Impact */}
       <Card>
-        <SectionLabel>ðŸŽ¯ Your Impact</SectionLabel>
+        <SectionLabel>🎯 Your Impact</SectionLabel>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
-          <StatBox number={votes.length} label="Votes Cast" color={C.green} icon="ðŸ—³ï¸" />
-          <StatBox number={suggestions.length} label="Suggestions" color={C.accent} icon="ðŸ’¡" />
-          <StatBox number={requests.length} label="Requests" color={C.primary} icon="ðŸ“" />
+          <StatBox number={votes.length} label="Votes Cast" color={C.green} icon="🗳️" />
+          <StatBox number={suggestions.length} label="Suggestions" color={C.accent} icon="💡" />
+          <StatBox number={requests.length} label="Requests" color={C.primary} icon="📝" />
         </div>
         {votes.length > 0 && (
           <div style={{ fontSize: 10, color: C.textMuted, marginTop: 8, textAlign: "center", fontStyle: "italic" }}>
@@ -565,7 +565,7 @@ const DashboardOverview = ({ user, onNavigate }) => {
       </Card>
 
       {/* Recent Points */}
-      <SectionLabel>ðŸª” Recent Points</SectionLabel>
+      <SectionLabel>🪔 Recent Points</SectionLabel>
       {events.length === 0 ? (
         <div style={{ textAlign: "center", padding: 16, color: C.textMuted, fontSize: 11 }}>No point events yet. Start voting to earn points!</div>
       ) : (
@@ -593,11 +593,11 @@ const DashboardVotes = ({ user, onNavigate }) => {
         <Card key={v.id} onClick={() => v._word?.id && onNavigate("detail", v._word.id)} style={{ cursor: "pointer" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 12 }}>{v._option?.sanskrit || "â€”"}</div>
-              <div style={{ fontSize: 10, color: C.textMuted }}>for: {v._word?.english || "â€”"}</div>
+              <div style={{ fontWeight: 700, fontSize: 12 }}>{v._option?.sanskrit || "—"}</div>
+              <div style={{ fontSize: 10, color: C.textMuted }}>for: {v._word?.english || "—"}</div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <Badge color={v.voteType === "up" ? C.green : C.red} bg={v.voteType === "up" ? C.greenBg : C.redBg}>{v.voteType === "up" ? "â–² Upvote" : "â–¼ Downvote"}</Badge>
+              <Badge color={v.voteType === "up" ? C.green : C.red} bg={v.voteType === "up" ? C.greenBg : C.redBg}>{v.voteType === "up" ? "▲ Upvote" : "▼ Downvote"}</Badge>
               <span style={{ fontSize: 9, color: C.textMuted }}>{timeAgo(v.created)}</span>
             </div>
           </div>
@@ -608,15 +608,15 @@ const DashboardVotes = ({ user, onNavigate }) => {
 };
 
 const DashboardRequests = ({ user, onNavigate }) => {
-  const { requests, loading, refetch } = useUserRequests(user?.id);
+  const { requests, loading } = useUserRequests(user?.id);
   const [showModal, setShowModal] = useState(false);
   if (loading) return <Spinner />;
 
-  const statusColors = { pending: { c: C.primary, bg: C.primaryBg, icon: "â³" }, accepted: { c: C.green, bg: C.greenBg, icon: "âœ“" }, rejected: { c: C.red, bg: C.redBg, icon: "âœ•" } };
+  const statusColors = { pending: { c: C.primary, bg: C.primaryBg, icon: "⏳" }, accepted: { c: C.green, bg: C.greenBg, icon: "✓" }, rejected: { c: C.red, bg: C.redBg, icon: "✕" } };
 
   return (
     <div>
-      <Btn primary onClick={() => setShowModal(true)} style={{ width: "100%", justifyContent: "center", marginBottom: 12 }}>ðŸ“ Request New Word</Btn>
+      <Btn primary onClick={() => setShowModal(true)} style={{ width: "100%", justifyContent: "center", marginBottom: 12 }}>📝 Request New Word</Btn>
       {requests.length === 0 && <div style={{ textAlign: "center", padding: 16, color: C.textMuted, fontSize: 11 }}>No requests yet.</div>}
       {requests.map(r => {
         const s = statusColors[r.status] || statusColors.pending;
@@ -630,11 +630,11 @@ const DashboardRequests = ({ user, onNavigate }) => {
               <Badge color={s.c} bg={s.bg}>{s.icon} {r.status}</Badge>
             </div>
             {r.adminNotes && <div style={{ fontSize: 9, color: C.textMuted, marginTop: 6, fontStyle: "italic" }}>Admin: {r.adminNotes}</div>}
-            {(() => { const ts = r.createdAt || r.created; return ts ? <div style={{ fontSize: 10, color: C.textMuted, marginTop: 6 }}>🕐 Submitted: {timeAgo(ts)} ({formatDate(ts)})</div> : null; })()}
+            <div style={{ fontSize: 9, color: C.textMuted, marginTop: 4 }}>{timeAgo(r.created)}</div>
           </Card>
         );
       })}
-      {showModal && <RequestWordModal onClose={() => setShowModal(false)} onSuccess={() => { setShowModal(false); refetch(); }} />}
+      {showModal && <RequestWordModal onClose={() => setShowModal(false)} onSuccess={() => setShowModal(false)} />}
     </div>
   );
 };
@@ -650,14 +650,14 @@ const DashboardSuggestions = ({ user, onNavigate }) => {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div>
               <div style={{ fontWeight: 800, fontSize: 14, color: C.primary }}>{s.sanskrit}</div>
-              <div style={{ fontSize: 10, color: C.textMuted }}>for: {s._word?.english || "â€”"}</div>
+              <div style={{ fontSize: 10, color: C.textMuted }}>for: {s._word?.english || "—"}</div>
               <div style={{ fontSize: 9, color: C.textMuted, marginTop: 2 }}>{s.description?.substring(0, 80)}</div>
             </div>
             <div style={{ textAlign: "right" }}>
-              {s.suggestionType === "expert" ? <Badge color={C.accent} bg={C.accentBg}>â­ Expert</Badge> : <Badge color={C.blue} bg={C.blueBg}>ðŸ‘¥ Community</Badge>}
+              {s.suggestionType === "expert" ? <Badge color={C.accent} bg={C.accentBg}>⭐ Expert</Badge> : <Badge color={C.blue} bg={C.blueBg}>👥 Community</Badge>}
               <div style={{ display: "flex", gap: 4, marginTop: 4 }}>
-                <span style={{ fontSize: 10, fontWeight: 700, color: C.green }}>â–²{s.upvotes || 0}</span>
-                <span style={{ fontSize: 10, fontWeight: 700, color: C.red }}>â–¼{s.downvotes || 0}</span>
+                <span style={{ fontSize: 10, fontWeight: 700, color: C.green }}>▲{s.upvotes || 0}</span>
+                <span style={{ fontSize: 10, fontWeight: 700, color: C.red }}>▼{s.downvotes || 0}</span>
               </div>
             </div>
           </div>
