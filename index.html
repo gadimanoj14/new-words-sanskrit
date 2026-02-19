@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>नवशब्दकोशः – Sanskrit Neologism Platform</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #E7E5E4; font-family: 'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif; }
+  #root { min-height: 100vh; }
+  #loading-screen { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #FAF7F2; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
+  #loading-screen .title { font-size: 32px; font-weight: 900; color: #B45309; margin-bottom: 8px; }
+  #loading-screen .subtitle { font-size: 13px; color: #78716C; margin-bottom: 24px; }
+  #loading-screen .spinner { width: 36px; height: 36px; border: 3px solid #E7E5E4; border-top: 3px solid #B45309; border-radius: 50%; animation: lspin 0.8s linear infinite; }
+  @keyframes lspin { to { transform: rotate(360deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+  button { font-family: inherit; }
+  ::selection { background: #FEF3C7; color: #B45309; }
+</style>
+</head>
+<body>
+<div id="loading-screen"><div class="title">नवशब्दकोशः</div><div class="subtitle">Loading platform...</div><div class="spinner"></div></div>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script>
+// Custom UTF-8 loader — fetches each JS file as raw bytes, decodes as UTF-8,
+// transforms JSX via Babel, and injects as a global script tag.
+// This guarantees Devanagari renders correctly regardless of server headers.
+(async function loadApp() {
+  var VERSION = 3;
+  var files = ['core.js', 'components.js', 'modals.js', 'pages.js', 'app.js'];
+  try {
+    for (var i = 0; i < files.length; i++) {
+      var res = await fetch(files[i] + '?v=' + VERSION);
+      if (!res.ok) throw new Error(files[i] + ' returned ' + res.status);
+      var buf = await res.arrayBuffer();
+      var jsx = new TextDecoder('utf-8').decode(buf);
+      var js = Babel.transform(jsx, { presets: ['react'] }).code;
+      // Create a real script element — executes in true global scope
+      var script = document.createElement('script');
+      script.textContent = js;
+      document.body.appendChild(script);
+    }
+  } catch (err) {
+    console.error('App load error:', err);
+    document.getElementById('loading-screen').innerHTML =
+      '<div class="title" style="color:#DC2626">Load Error</div>' +
+      '<div class="subtitle">' + err.message + '</div>';
+  }
+})();
+</script>
+</body>
+</html>
